@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRShield — Fictional Demo QR Codes</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 32px 24px;
+    }
+    h1 { margin: 0 0 8px; }
+    .subtitle { color: #475569; margin: 0 0 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .ok { background: #ccfbf1; color: #115e59; }
+    .warn { background: #fef3c7; color: #92400e; }
+    .info { background: #e0f2fe; color: #075985; }
+    .danger { background: #fee2e2; color: #991b1b; }
+    img {
+      width: 220px;
+      height: 220px;
+      image-rendering: pixelated;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    code {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 11px;
+      background: #f1f5f9;
+      padding: 8px;
+      border-radius: 8px;
+      word-break: break-all;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <h1>QRShield — Fictional Demo QR Codes</h1>
+  <p class="subtitle">All samples below use harmless fictional values (including RFC-reserved <code>.invalid</code> and <code>example.com</code> domains). Safe to scan with QRShield for testing and capstone demos.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="badge ok">Expected: No known threat detected</span>
+      <img src="01_safe_url.png" alt="Safe Sample URL QR" />
+      <h3>1. Safe Sample URL</h3>
+      <code>https://example.com/qrshield-demo</code>
+    </div>
+
+    <div class="card">
+      <span class="badge warn">Expected: Suspicious</span>
+      <img src="02_phishing_like_url.png" alt="Fictional Phishing-Like URL QR" />
+      <h3>2. Fictional Phishing-Like URL</h3>
+      <code>http://fake-bank.login.verify.example.invalid/upi/kyc?redirect=%252fhome</code>
+    </div>
+
+    <div class="card">
+      <span class="badge info">Expected: Verify Recipient</span>
+      <img src="03_fictional_upi_payment.png" alt="Fictional UPI Payment QR" />
+      <h3>3. Fictional UPI Payment URI</h3>
+      <code>upi://pay?pa=demoshop@example&amp;pn=Demo%20Coffee%20Shop&amp;am=149.50&amp;cu=INR&amp;tn=Order%2042&amp;mc=5411</code>
+    </div>
+
+    <div class="card">
+      <span class="badge warn">Expected: Suspicious (Open Wi-Fi)</span>
+      <img src="04_open_wifi.png" alt="Open Wi-Fi QR" />
+      <h3>4. Fictional Open Wi-Fi</h3>
+      <code>WIFI:T:nopass;S:FreeDemoCafe;;</code>
+    </div>
+
+    <div class="card">
+      <span class="badge danger">Expected: Dangerous (Blocked Scheme)</span>
+      <img src="05_dangerous_scheme.png" alt="Dangerous Scheme QR" />
+      <h3>5. Dangerous Unsupported Scheme</h3>
+      <code>javascript:alert(1)</code>
+    </div>
+
+    <div class="card">
+      <span class="badge warn">Expected: Verify Recipient + Warnings</span>
+      <img src="06_suspicious_fake_upi.png" alt="Suspicious Fictional UPI QR" />
+      <h3>6. Suspicious Fictional Payment QR</h3>
+      <code>upi://pay?pa=refund-desk@example&amp;am=10.00&amp;am=9999.00&amp;cu=USD&amp;tn=Urgent%20KYC%20Refund</code>
+    </div>
+  </div>
+</body>
+</html>

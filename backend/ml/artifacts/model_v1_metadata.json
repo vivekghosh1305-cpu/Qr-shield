@@ -1,0 +1,50 @@
+{
+  "model_version": "logreg_v1",
+  "feature_pipeline_version": "url_features_v1",
+  "feature_order": [
+    "is_https",
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "subdomain_count",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "has_ip_literal",
+    "is_non_public_ip",
+    "is_obfuscated_ip",
+    "has_punycode",
+    "has_userinfo",
+    "has_non_standard_port",
+    "has_suspicious_encoding",
+    "is_known_shortener",
+    "suspicious_token_count"
+  ],
+  "trained_at_utc": "2026-12-22T04:02:42.462362+00:00",
+  "dataset_path": "sample_urls.csv",
+  "sources": [
+    "synthetic_fixture"
+  ],
+  "is_synthetic_fixture": true,
+  "dataset_notice": "Trained on synthetic offline fixture data \u2014 NOT real-world accuracy.",
+  "counts": {
+    "total_unique": 84,
+    "train": 58,
+    "held_out_test": 26,
+    "test_benign": 13,
+    "test_malicious": 13
+  },
+  "metrics_held_out": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": {
+      "tn": 13,
+      "fp": 0,
+      "fn": 0,
+      "tp": 13
+    }
+  }
+}
